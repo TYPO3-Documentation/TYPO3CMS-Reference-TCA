@@ -96,28 +96,37 @@ children, even if their own fields have not been edited.
     DataHandler aligns the language of inline children with their parent.
 
 For language-aware parent and child tables, DataHandler aligns the language
-of children in relations without `MM` when:  the parent is created, its
-language changes, or new inline children are submitted. Adding one child
-also aligns its existing siblings. Nested children follow their aligned
+of children in relations (for non-`MM` relations only) when:  the parent is created, its
+language changes, or new inline children are submitted. Adding a child
+aligns any existing siblings. Nested children follow their aligned
 parent. Alignment to the default language (`0`) or "All languages" (`-1`)
 also resets a child's translation parent and translation source.
 
-Relations stored in an `MM` table are excluded from this alignment. They can
+Relations stored in an `MM` table are not aligned. They can
 be shared by parents in different languages and can be edited from both
 sides using
 `MM_opposite_field <https://docs.typo3.org/permalink/t3tca:confval-inline-mm-opposite-field>`_.
 
-A child table can have several parent tables. The inline field of each
-parent table uses its own `foreign_field` in the child table.
+A child table can have more than one parent table. Each parent table has its
+own field in the child table. The `foreign_field` of the parent's inline field
+names this field.
 
-A child table can synchronize such a `foreign_field` column from the default
-language record, with
+For example, a talk belongs to a conference and to a track.
+The talk table has a `conference` field and a `track` field. They contain the
+uid of the conference and the uid of the track. Conferences, tracks and talks
+are translated, for example from English into German.
+
+A talk is in the same track in every language. The `track` field can therefore
+copy its value from the English talk, with
 `l10n_mode = exclude <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_
-or `allowLanguageSynchronization`. Then all translations of a child point to
-the same parent: the parent of the default language record.
+or `allowLanguageSynchronization`. The German talk then points to the English
+track, not to the German track. When you edit the English track in the
+backend, its list of talks shows the English talk and the German talk.
 
-DataHandler does not change the language of a translated child to the
-language of this parent. The child keeps the language of its other parent.
+DataHandler does not make the German talk English. The German talk only points
+to the English track because it copied this value from the English talk. Its
+language comes from its conference, which is German. The German talk stays in
+the list of the English track.
 
 ..  versionchanged:: 14.3.11
     :changelog: important-103970-1792102654
