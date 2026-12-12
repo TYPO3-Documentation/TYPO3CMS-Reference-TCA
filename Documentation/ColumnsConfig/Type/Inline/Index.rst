@@ -96,7 +96,7 @@ children, even if their own fields have not been edited.
     DataHandler aligns the language of inline children with their parent.
 
 For language-aware parent and child tables, DataHandler aligns the language
-of children in relations (for non-`MM` relations only) when:  the parent is created, its
+of children in relations (for non-`MM` relations only) when: the parent is created, its
 language changes, or new inline children are submitted. Adding a child
 aligns any existing siblings. Nested children follow their aligned
 parent. Alignment to the default language (`0`) or "All languages" (`-1`)
