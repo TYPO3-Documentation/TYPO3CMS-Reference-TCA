@@ -5,6 +5,7 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['sortby']
     :type: string (field name)
     :Scope: Display / Proc.
+    :changed: 15.0 feature-109494-1744281656
 
     Field name, which is used to manage the **order** of the records when displayed.
 
@@ -17,6 +18,14 @@
 
     Typically the field name :ref:`sorting <field-sorting>` is dedicated to
     this feature.
+
+    ..  versionchanged:: 15.0
+        :changelog: feature-109494-1744281656
+
+    Extbase maps this field to a model property named after it, also if
+    the field has no definition in `columns`. Without such a definition,
+    Extbase only reads the field. See
+    `Reading system fields such as crdate in an Extbase model <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-model-db-columns-system-fields>`_.
 
     ..  attention::
         Do not confuse this property with :ref:`default_sortby <ctrl-reference-default-sortby>`. The sortby field contains
