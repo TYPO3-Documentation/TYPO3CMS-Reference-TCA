@@ -5,11 +5,20 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['crdate']
     :type: string (field name)
     :Scope: Proc.
+    :changed: 15.0 feature-109494-1744281656
 
     Field name, which is automatically set to the current timestamp when
     the record is created. Is never modified again.
 
     By convention the name :ref:`crdate <field-crdate>` is used for that field.
+
+    ..  versionchanged:: 15.0
+        :changelog: feature-109494-1744281656
+
+    Extbase maps this field to a model property with the same name, even if
+    the field has no definition in `columns`. Without such a definition,
+    Extbase only reads the field and cannot write to it. See
+    `Reading system fields such as crdate in an Extbase model <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-model-db-columns-system-fields>`_.
 
     ..  note::
         The database field configured in this property is created automatically.

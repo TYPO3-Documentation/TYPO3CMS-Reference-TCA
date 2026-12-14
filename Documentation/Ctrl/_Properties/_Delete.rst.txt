@@ -5,6 +5,7 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['delete']
     :type: string (field name)
     :Scope: Display / Proc.
+    :changed: 15.0 feature-109494-1744281656
 
 
     Field name, which indicates if a record is considered deleted or not.
@@ -15,6 +16,14 @@
 
     This is a very common feature. Most tables use it throughout the TYPO3 Core. The core extension "recycler"
     can be used to "revive" those deleted records again.
+
+    ..  versionchanged:: 15.0
+        :changelog: feature-109494-1744281656
+
+    Extbase maps this field to a model property with the same name, even if
+    the field has no definition in `columns`. Without such a definition,
+    Extbase only reads the field. See
+    `Reading system fields such as crdate in an Extbase model <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-model-db-columns-system-fields>`_.
 
     ..  rubric:: Example: Enable soft delete for the following table
 
