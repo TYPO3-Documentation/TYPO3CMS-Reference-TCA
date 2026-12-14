@@ -18,6 +18,10 @@
         It tells the DataHandler which fields of the localization records should be kept
         in sync if the underlying default or source record changes.
 
-        ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/155-tx_myextension_conference-media.php
-            :caption: EXT:my_extension/Configuration/TCA/Overrides/155-tx_myextension_conference-media.php
-            :emphasize-lines: 73-77
+        Set `allowLanguageSynchronization` directly on the TCA column of the
+        table (for example `sys_file_reference`), not inside `overrideChildTca`
+        of a parent `file` or `inline` field.
+
+        ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/660-sys_file_reference-crop.php
+            :caption: EXT:my_extension/Configuration/TCA/Overrides/660-sys_file_reference-crop.php
+            :emphasize-lines: 5-8
