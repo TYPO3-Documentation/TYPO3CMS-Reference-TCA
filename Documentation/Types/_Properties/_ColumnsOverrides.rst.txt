@@ -18,14 +18,14 @@
     of type "text" is edited, it adds "enableRichtext = 1" to trigger an RTE to the default "bodytext" configuration,
     and if a type "table" is edited, it adds "renderType = textTable" and "wrap = off" to "bodytext".
 
-    The FormEngine basically merges "columnsOverrides" over the default "columns" field after the record type
-    has been determined.
+    Basically, after a record type has been determined, the FormEngine merges
+    "columnsOverrides" over the default "columns" field.
 
     ..  attention::
-        The DataHandler checks the values of a record using the merged configuration of its record type, so
-        properties in "Proc." scope, such as `eval` and `required`, can also be overridden. However, the column
+        The DataHandler checks the values of a record against the merged configuration of the record type.
+        Processing ("Proc.") properties, such as `eval` and `required`, can be overridden. However, the column
         config `type` must **not** be set to a different value, because the database column is created from the
         base configuration of the field.
 
-        The option `allowLanguageSynchronization` cannot be overridden either.
+        Also, the `allowLanguageSynchronization` option cannot be overridden.
         TYPO3 removes it from `columnsOverrides`.
