@@ -29,12 +29,23 @@
         :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['behaviour']['disableMovingChildrenWithParent']
         :type: boolean
         :Scope: Proc.
+        :changed: 15.0 important-75358-1795778408
 
         Default false. Disables that child records get moved along with their parent records. Usually if in a parent-child
         relation a parent record is moved to a different page (eg. via cut+paste from clipboard), the children are relocated
         along with the parent. This flag disables the child move.
 
         This property can also be overridden by page TSconfig.
+
+        Extbase respects this option as well. If
+        `setPid() <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-model-abstract-entity>`_
+        changes the page of an existing entity, Extbase moves its file
+        references along, unless this option is set.
+
+        ..  versionchanged:: 15.0
+            :changelog: important-75358-1795778408
+
+            Before, Extbase ignored a changed page of an existing entity.
 
     ..  _columns-file-properties-behaviour-enablecascadingdelete:
 
