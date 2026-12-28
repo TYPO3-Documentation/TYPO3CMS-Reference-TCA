@@ -59,12 +59,14 @@
         :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['generatorOptions']['prefixParentPageSlug']
         :name: slug-generatorOptions-prefixParentPageSlug
         :type: boolean
-        :default: true
+        :default: false
         :Scope: Display / Proc.
 
         The slugs of parent pages will be prefixed to the slug for the page itself.
-        Disable it for shorter URLs, but take the higher chance of collision into
-        consideration.
+        This option is set to `true` in the `slug` field of the `pages` table. If
+        the option is not set in a slug field, the slug has no prefix. Disable
+        the option for shorter URLs, but take the higher chance of collision
+        into consideration.
 
         ..  note::
 
