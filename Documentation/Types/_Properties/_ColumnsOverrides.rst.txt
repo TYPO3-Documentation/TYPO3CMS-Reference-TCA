@@ -4,13 +4,13 @@
     :name: types-columnsOverrides
     :TCA path: $GLOBALS['TCA'][$table]['types'][$type]['columnsOverrides']
     :type: array (columns fields overrides)
-    :Scope: Display
+    :Scope: Display / Proc.
     :Examples: :ref:`Examples for columnsOverrides <types-examples-columnsoverrides>`
 
     Changed or added ['columns'] field display definitions.
 
-    This allows different field column definitions to be applied when a record of this type is edited. Currently,
-    only the display of form fields is affected, not data handling.
+    This allows different field column definitions to be applied when a record of this type is edited. The
+    merged configuration of the record type is used by both the form and the DataHandler.
 
     A typical property that can be changed is `renderType`.
 
@@ -22,6 +22,7 @@
     has been determined.
 
     ..  attention::
-        It is not possible to override any properties in "Proc." scope: The DataHandler does not take "columnsOverrides"
-        into account. Only pure "Display" related properties can be overridden. This especially means that
-        columns config 'type' must **not** be set to a different value.
+        The DataHandler checks the values of a record using the merged configuration of its record type, so
+        properties in "Proc." scope, such as `eval` and `required`, can also be overridden. However, the column
+        config `type` must **not** be set to a different value, because the database column is created from the
+        base configuration of the field.
