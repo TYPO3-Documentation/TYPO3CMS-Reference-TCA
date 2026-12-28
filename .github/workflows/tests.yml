@@ -2,7 +2,15 @@ name: tests
 
 on:
   push:
+    branches: [ main, '14.3', '13.4' ]
+    # The tests do not read these files, "test documentation" checks them
+    paths-ignore: &documentation-files
+      - '**.rst'
+      - '**.rst.txt'
+      - '**.md'
+      - 'Documentation/Images/**'
   pull_request:
+    paths-ignore: *documentation-files
 
 jobs:
   testsuite:
