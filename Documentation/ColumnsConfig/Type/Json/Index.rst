@@ -11,6 +11,13 @@ Renders a text area to enter json data.
 The :ref:`according database field <t3coreapi:auto-generated-db-structure>`
 is generated automatically.
 
+..  versionadded:: 15.0
+    :changelog: feature-101404-1795708000
+
+Extbase maps a field of this type to a model property of type :php:`array` or
+:php:`?array`. See
+`Primitive types in Extbase properties <https://docs.typo3.org/permalink/t3coreapi:extbase-domain-property-types-primitive>`_.
+
 ..  contents:: Table of contents:
     :local:
     :depth: 1
