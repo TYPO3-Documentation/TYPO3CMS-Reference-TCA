@@ -96,29 +96,45 @@ children, even if their own fields have not been edited.
     DataHandler aligns the language of inline children with their parent.
 
 For language-aware parent and child tables, DataHandler aligns the language
-of children in relations without `MM` when:  the parent is created, its
-language changes, or new inline children are submitted. Adding one child
-also aligns its existing siblings. Nested children follow their aligned
+of children in relations (for non-`MM` relations only) when: the parent is created, its
+language changes, or new inline children are submitted. Adding a child
+aligns any existing siblings. Nested children follow their aligned
 parent. Alignment to the default language (`0`) or "All languages" (`-1`)
 also resets a child's translation parent and translation source.
 
-Relations stored in an `MM` table are excluded from this alignment. They can
+Relations stored in an `MM` table are not aligned. They can
 be shared by parents in different languages and can be edited from both
 sides using
 `MM_opposite_field <https://docs.typo3.org/permalink/t3tca:confval-inline-mm-opposite-field>`_.
 
-..  warning::
-    Check secondary inline relations that use `foreign_field` on a
-    translatable child table. If the child column named by `foreign_field`
-    has
-    `l10n_mode = exclude <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_,
-    translations retain the reference to the default-language parent.
-    Its inline list can therefore contain children in different languages.
+A child table can have more than one parent table. Each parent table has its
+own field in the child table. The `foreign_field` of the parent's inline field
+names this field.
 
-    Creating that parent or adding a child to its list can align the
-    translations to the default language and clear their translation
-    pointers. This case is tracked in `TYPO3 issue 111248
-    <https://forge.typo3.org/issues/111248>`_.
+For example, a talk belongs to a conference and to a track.
+The talk table has a `conference` field and a `track` field. They contain the
+uid of the conference and the uid of the track. Conferences, tracks and talks
+are translated, for example from English into German.
+
+A talk is in the same track in every language. The `track` field can therefore
+copy its value from the English talk, with
+`l10n_mode = exclude <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_
+or `allowLanguageSynchronization`. The German talk then points to the English
+track, not to the German track. When you edit the English track in the
+backend, its list of talks shows the English talk and the German talk.
+
+DataHandler does not make the German talk English. The German talk only points
+to the English track because it copied this value from the English talk. Its
+language comes from its conference, which is German. The German talk stays in
+the list of the English track.
+
+..  versionchanged:: 14.3.11
+    :changelog: important-103970-1792102654
+
+    Up to TYPO3 14.3.10, DataHandler changed the language of these translated
+    children to the default language. This happened when you created this
+    parent or added a child to its list. DataHandler also removed the
+    translation pointers of the children.
 
 For a read-only reverse view of a relation that is held elsewhere, use a virtual
 `none field <https://docs.typo3.org/permalink/t3tca:columns-none>`_ with a
