@@ -7,7 +7,7 @@
     :Scope: Display / Proc.
     :Examples: :ref:`Examples for columnsOverrides <types-examples-columnsoverrides>`
 
-    Changed or added ['columns'] field display definitions.
+    Changed or added ['columns'] field definitions.
 
     This allows different field column definitions to be applied when a record of this type is edited. The
     merged configuration of the record type is used by both the form and the DataHandler.
@@ -26,3 +26,6 @@
         properties in "Proc." scope, such as `eval` and `required`, can also be overridden. However, the column
         config `type` must **not** be set to a different value, because the database column is created from the
         base configuration of the field.
+
+        The option `allowLanguageSynchronization` cannot be overridden either.
+        TYPO3 removes it from `columnsOverrides`.
