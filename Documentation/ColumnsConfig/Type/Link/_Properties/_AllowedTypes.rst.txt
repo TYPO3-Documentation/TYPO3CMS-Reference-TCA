@@ -5,6 +5,7 @@
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['allowedTypes']
     :type: array of keywords
     :Scope: Display / Proc.
+    :changed: 15.0 breaking-111379-1794219680
 
     page
         Links to internal pages
@@ -23,6 +24,22 @@
 
     telephone
         Creates a phone link
+
+    content
+        Links to content elements. TYPO3 links them as records, with a
+        `record link handler <https://docs.typo3.org/permalink/t3coreapi:recordlinkhandler>`_
+        that has the identifier `content`. The keyword `page` does not include
+        them.
+
+        If `page` is allowed as well, editors select the content elements in
+        the tab :guilabel:`Page` of the link browser. Otherwise, the link
+        browser shows the tab :guilabel:`Content elements`.
+
+        ..  versionchanged:: 15.0
+            :changelog: breaking-111379-1794219680
+
+            Before, `page` also allowed links to content elements. Add `content`
+            to the list of each field that should still allow them.
 
     record
         Enables any record link handler that is defined in the :ref:`LinkHandler API <t3coreapi:linkhandler>`.
