@@ -5,6 +5,7 @@
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['foreign_selector']
     :type: string
     :Scope: Display / Proc.
+    :changed: 15.0 feature-107638-1796744890
 
     A selector is used to show all possible child records that could be used to create a relation with the parent record.
     It will be rendered as a multi-select-box. On clicking on an item inside the selector a new relation is created.
@@ -47,6 +48,25 @@
         :emphasize-lines: 20-21
 
     The table `fe_users` needs no field for the relation.
+
+    The button :guilabel:`Create new relation` opens the element browser of the
+    group field, which the option
+    `elementBrowserType <https://docs.typo3.org/permalink/t3tca:confval-group-appearance-elementbrowsertype>`_
+    defines. To use a different element browser for one inline field, set the
+    option in its
+    `overrideChildTca <https://docs.typo3.org/permalink/t3tca:confval-inline-overridechildtca>`_:
+
+    ..  code-block:: php
+        :caption: EXT:my_extension/Configuration/TCA/Overrides/tx_myextension_conference.php
+
+        $GLOBALS['TCA']['tx_myextension_conference']['columns']['registrations']['config']
+          ['overrideChildTca']['columns']['attendee']['config']
+          ['appearance']['elementBrowserType'] = 'my_attendee_browser';
+
+    ..  versionchanged:: 15.0
+        :changelog: feature-107638-1796744890
+
+        Before, the button always opened the database browser.
 
     Without an attribute such as the role, an intermediate table is not
     needed: a :ref:`group <columns-group>` or :ref:`select <columns-select>`
