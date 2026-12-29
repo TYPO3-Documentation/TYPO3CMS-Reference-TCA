@@ -26,20 +26,23 @@
         Creates a phone link
 
     content
-        Links to content elements. TYPO3 links them as records, with a
-        `record link handler <https://docs.typo3.org/permalink/t3coreapi:recordlinkhandler>`_
-        that has the identifier `content`. The keyword `page` does not include
-        them.
+        Links to content elements. This does not include links to pages. To
+        allow both, add `page` and `content`. Editors can then select a
+        content element in the :guilabel:`Page` tab of
+        the link browser. If `page` is not
+        added, the link browser shows a :guilabel:`Content elements` tab
+        instead.
 
-        If `page` is allowed as well, editors select the content elements in
-        the tab :guilabel:`Page` of the link browser. Otherwise, the link
-        browser shows the tab :guilabel:`Content elements`.
+        TYPO3 stores such a link as a link to a record in the `tt_content` table.
+        The keyword is named after the page TSconfig setting that configures
+        these links, `TCEMAIN.linkHandler.content`. See
+        `Record link handler <https://docs.typo3.org/permalink/t3coreapi:recordlinkhandler>`_.
 
         ..  versionchanged:: 15.0
             :changelog: breaking-111379-1794219680
 
-            Before, `page` also allowed links to content elements. Add `content`
-            to the list of each field that should still allow them.
+            Previously, `page` also allowed links to content elements. Now
+            explicitly add `content` to each `allowedTypes` list that needs to allow them.
 
     record
         Enables any record link handler that is defined in the :ref:`LinkHandler API <t3coreapi:linkhandler>`.
