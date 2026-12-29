@@ -70,7 +70,7 @@ If no :confval:`imageManipulation-cropVariants` are configured, the following
 default configuration is used:
 
 ..  code-block:: php
-    :caption: EXT:backend/Classes/Form/Element/ImageManipulationElement.php (excerpt)
+    :caption: Default crop variants from EXT:core/Classes/Imaging/ImageManipulation/CropVariantsNormalizer.php
 
     'cropVariants' => [
       'default' => [
@@ -169,6 +169,22 @@ the previous image cropper provided by default.
 ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/155-tx_myextension_conference-media.php
     :caption: EXT:my_extension/Configuration/TCA/Overrides/155-tx_myextension_conference-media.php
     :emphasize-lines: 64-70
+
+When an editor adds an image to a record, the backend form stores the initial
+crop area in the file reference. The form fits the area to the selected aspect
+ratio of the crop variant and centers it.
+
+Code can also
+`create file references <https://docs.typo3.org/permalink/t3coreapi:fal-using-fal-examples-file-folder-create-reference>`_
+without the backend form. To store the same crop area, use the value that
+:php-short:`\TYPO3\CMS\Core\Imaging\ImageManipulation\FileReferenceCropResolver->createInitialCropValue()`
+returns. The method ignores crop variants from page TSconfig.
+
+..  versionadded:: 15.0
+    :changelog: feature-108598-1796810413
+
+    TYPO3 provides the service
+    :php-short:`\TYPO3\CMS\Core\Imaging\ImageManipulation\FileReferenceCropResolver`.
 
 ..  _columns-imagemanipulation-crop-variants-focusarea:
 
