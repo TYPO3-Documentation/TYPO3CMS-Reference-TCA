@@ -6,12 +6,15 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['label_alt']
     :type: string (comma-separated list of field names)
     :Scope: Display
+    :changed: 15.0 important-110953-1791407734
 
 
     Comma-separated list of field names, which are holding alternative
     values to the value from the field pointed to by "label" (see above)
-    if that value is empty. May not be used consistently in the system,
-    but should apply in most cases.
+    if that value is empty.
+
+    The value `0` is not empty. A checkbox with one item or without items is
+    never empty either, because its title is "Yes" or "No".
 
     ..  note::
         :ref:`label_userFunc <ctrl-reference-label-userfunc>` overrides this property, also
