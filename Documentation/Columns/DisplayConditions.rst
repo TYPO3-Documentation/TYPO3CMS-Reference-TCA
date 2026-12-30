@@ -85,11 +85,14 @@ USER
 VERSION:IS
     Evaluate if a record is a "versioned" record from workspaces.
 
-    -   Part 1 is the type:
+    `VERSION:IS:true`
+        The field is shown only if an existing record is edited in a
+        workspace. A new record does not count as a version, not even in a
+        workspace.
 
-        IS
-            Part 2 is "true" or "false": If true, the field is shown only if the record is a version (pid == -1).
-            Example to show a field in "Live" workspace only: :php:`VERSION:IS:false`
+    `VERSION:IS:false`
+        The field is shown in the live workspace. In other workspaces, it is
+        shown only for new records.
 
 In FlexForm, display conditions can be attached to single fields in sheets, to sheets itself, to flex section fields
 and to flex section container element fields. `FIELD` references can be prefixed with a sheet name to
