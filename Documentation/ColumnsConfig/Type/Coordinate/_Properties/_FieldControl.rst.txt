@@ -1,0 +1,4 @@
+..  confval:: fieldControl
+    :name: coordinate-fieldControl
+
+    For details see :confval:`fieldControl`.

@@ -276,6 +276,9 @@
       <trans-unit id="hotel.nearest_venue" resname="hotel.nearest_venue">
         <source>Nearest venue</source>
       </trans-unit>
+      <trans-unit id="hotel.position" resname="hotel.position">
+        <source>Position</source>
+      </trans-unit>
       <trans-unit id="hotel.recommended" resname="hotel.recommended">
         <source>Recommended</source>
       </trans-unit>
@@ -566,6 +569,9 @@
       </trans-unit>
       <trans-unit id="sponsor.booth_hall" resname="sponsor.booth_hall">
         <source>Hall of the booth</source>
+      </trans-unit>
+      <trans-unit id="sponsor.contribution" resname="sponsor.contribution">
+        <source>Contribution in euros</source>
       </trans-unit>
       <trans-unit id="sponsor.logo" resname="sponsor.logo">
         <source>Logo</source>

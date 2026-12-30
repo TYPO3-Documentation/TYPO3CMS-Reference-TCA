@@ -1,0 +1,9 @@
+..  confval:: size
+    :name: coordinate-size
+    :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['size']
+    :type: integer
+    :Scope: Display
+    :default: 30
+
+    The width of both input fields together. The minimum is `10`, the maximum
+    is `50`.

@@ -1,0 +1,9 @@
+..  confval:: default
+    :name: coordinate-default
+    :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['default']
+    :type: string
+    :Scope: Display / Proc.
+    :Examples: `'{"lat":47.56317,"lng":7.60083}'`, `'47.56317,7.60083'`
+
+    The position that a new record starts with. Write it as a JSON string, or
+    as the latitude and the longitude with a comma between them.

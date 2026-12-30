@@ -108,6 +108,10 @@ their default becomes `NULL`, for example
     `opacity <https://docs.typo3.org/permalink/t3tca:confval-color-opacity>`_
     enabled it is a :sql:`varchar(9)`, which also holds the alpha value.
 
+`coordinate`
+    :sql:`json DEFAULT NULL`, Doctrine type `jsonb`. In PostgreSQL, the
+    column is a :sql:`jsonb`.
+
 `country`
     :sql:`varchar(16) DEFAULT NULL`, Doctrine type `string`. The field
     stores an ISO 3166-1 alpha-2 code like `DE`. The remaining length is

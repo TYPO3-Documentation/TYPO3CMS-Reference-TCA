@@ -1,0 +1,23 @@
+..  confval:: fieldWizard
+    :name: coordinate-fieldWizard
+
+    ..  confval:: defaultLanguageDifferences
+        :name: coordinate-fieldWizard-defaultLanguageDifferences
+        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['fieldWizard']['defaultLanguageDifferences']
+        :type: array
+
+        For details see :confval:`fieldWizard-defaultLanguageDifferences`.
+
+    ..  confval:: localizationStateSelector
+        :name: coordinate-fieldWizard-localizationStateSelector
+        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['fieldWizard']['localizationStateSelector']
+        :type: array
+
+        For details see :confval:`fieldWizard-localizationStateSelector`.
+
+    ..  confval:: otherLanguageContent
+        :name: coordinate-fieldWizard-otherLanguageContent
+        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['fieldWizard']['otherLanguageContent']
+        :type: array
+
+        For details see :confval:`fieldWizard-otherLanguageContent`.
