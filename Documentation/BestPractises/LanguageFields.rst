@@ -84,6 +84,69 @@ Language fields in detail
         Sometimes `l18n_diffsource` is used for this field in Core tables. This
         has historic reasons.
 
+..  _fields-language-parent-source:
+
+How `l10n_parent` and `l10n_source` work together
+=================================================
+
+Both fields contain the `uid` of another record in the same table:
+
+`l10n_parent`
+    The record in the default language that this record translates.
+
+`l10n_source`
+    The record that the content was copied from. This record can be in any
+    language. The DataHandler sets the field when it translates or copies a
+    record.
+
+The backend uses `l10n_parent` to find the translations of a record. It uses
+`l10n_source` only if `l10n_parent` is `0`.
+
+..  versionchanged:: 14.3.15
+    :changelog: important-97266-1795025430
+
+    Before, the backend used `l10n_source` first. You do not need to migrate
+    existing records.
+
+The following table shows all combinations for a French record. The default
+language is English.
+
+..  list-table::
+    :header-rows: 1
+
+    *   -   `l10n_parent`
+        -   `l10n_source`
+        -   The French record is
+    *   -   English record
+        -   The same English record
+        -   A translation of the English record.
+    *   -   English record
+        -   German translation of the English record
+        -   A translation of the English record. It was created from the German
+            text.
+    *   -   English record
+        -   `0`
+        -   A translation of the English record. It was created by an import,
+            for example.
+    *   -   English record
+        -   A different record
+        -   A translation of the English record. An editor changed
+            `l10n_parent` later.
+    *   -   `0`
+        -   Any record
+        -   A copy of that record in free mode.
+    *   -   `0`
+        -   `0`
+        -   An independent record. It was created in French.
+
+Use the same rule if your extension searches for translations in the database:
+
+*   Compare the `uid` with `l10n_parent`.
+*   If `l10n_parent` is `0`, compare the `uid` with `l10n_source`.
+
+In a workspace, the backend uses the `l10n_parent` of the live record.
+Publishing does not change this value.
+
 ..  _fields-language-example:
 
 Example: Enable table for localization and translation:
