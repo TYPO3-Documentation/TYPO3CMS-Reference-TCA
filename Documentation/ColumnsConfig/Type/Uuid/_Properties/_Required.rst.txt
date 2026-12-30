@@ -3,7 +3,10 @@
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['required']
     :type: boolean
     :Scope: Display / Proc.
-    :default: false
+    :default: true
 
-    If set to true a non-empty value is required in the field. Otherwise the
-    form cannot be saved.
+    If set to :php:`true` and the field does not contain a valid UUID, TYPO3
+    creates one. The option `version` defines the version of the new UUID.
+
+    If set to :php:`false`, an empty field stays empty. The DataHandler does
+    not save a value that is not a valid UUID.
