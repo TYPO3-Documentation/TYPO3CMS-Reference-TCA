@@ -161,6 +161,60 @@ affect writes as well as reads. A fixed match is only suitable for a list
 deliberately restricted to the default language. It must not be used for
 the relation through which a parent localizes its children.
 
+..  _columns-inline-language-and-ownership-synchronized:
+
+Children of a synchronized field
+--------------------------------
+
+..  versionchanged:: 14.3.15
+    :changelog: important-111069-1795893072
+
+    Before, copies of children kept the values from the time of the
+    localization. The DataHandler also mixed up the copies of children without
+    language support if their parent had more than one translation.
+
+The DataHandler synchronizes a field of type `inline` or `file` with the
+default language in these cases:
+
+*   The field uses
+    `l10n_mode = exclude <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_.
+*   The field uses
+    `allowLanguageSynchronization <https://docs.typo3.org/permalink/t3tca:confval-inline-behaviour-allowlanguagesynchronization>`_,
+    and the translation has no custom value for the field.
+
+Each translation of the parent then gets its own children:
+
+*   With `l10n_mode = exclude`, it gets a copy of each child, in the language
+    of the translation.
+*   With `allowLanguageSynchronization`, it gets a localization of each child.
+*   If the child table has no `languageField`, it gets a copy of each child in
+    both cases. Set
+    `origUid <https://docs.typo3.org/permalink/t3tca:confval-ctrl-origuid>`_ in
+    the child table, because the DataHandler finds the copies through this
+    field. Without it, the DataHandler deletes the copies and creates them again
+    each time it synchronizes the field.
+
+If an editor adds or removes a child in the default language, the DataHandler
+adds or removes it in each translation. If an editor saves a child together with
+its parent, the DataHandler also applies the values of the child to its copies.
+This includes the visibility. Each copy keeps its own parent, sorting, language,
+and nested children.
+
+The DataHandler does not synchronize the values in these cases:
+
+*   Localizations that `allowLanguageSynchronization` created keep their own
+    values and their own visibility.
+*   If an editor saves a child on its own, for example in the module
+    :guilabel:`Content > Records`, its copies do not change.
+
+If the child table uses
+`hideAtCopy <https://docs.typo3.org/permalink/t3tca:confval-ctrl-hideatcopy>`_,
+the children are hidden after an editor localizes their parent. With
+`l10n_mode = exclude`, editors cannot show them in the translation. For such a
+child table, set
+`TCEMAIN.table.<table>.disableHideAtCopy = 1 <https://docs.typo3.org/permalink/t3tsref:confval-tcemain-disablehideatcopy>`_
+in the page TSconfig.
+
 ..  _columns-inline-workspaces:
 
 Inline fields and workspaces

@@ -23,6 +23,9 @@
         You can force the field to be displayed as readonly (with default language value)
         by setting  :ref:`"l10n_display" <columns-properties-l10n-display>` to `defaultAsReadonly`.
 
+        For fields of type `inline` and `file`, see
+        `Children of a synchronized field <https://docs.typo3.org/permalink/t3tca:columns-inline-language-and-ownership-synchronized>`_.
+
     prefixLangTitle
         The field value from the default language record gets copied when a localization overlay is created, but the
         content is prefixed with the title of the target language. The field stays editable in the localized record.
