@@ -102,6 +102,15 @@ aligns any existing siblings. Nested children follow their aligned
 parent. Alignment to the default language (`0`) or "All languages" (`-1`)
 also resets a child's translation parent and translation source.
 
+The same applies to fields of type `inline` and `file` in the sheets of a
+`FlexForm field <https://docs.typo3.org/permalink/t3tca:columns-flex>`_. Their
+children follow the language of the record that holds the FlexForm.
+
+..  versionchanged:: 14.3.13
+    :changelog: important-103970-1792102654
+
+    The DataHandler aligns the children of fields in a FlexForm as well.
+
 Relations stored in an `MM` table are not aligned. They can
 be shared by parents in different languages and can be edited from both
 sides using
