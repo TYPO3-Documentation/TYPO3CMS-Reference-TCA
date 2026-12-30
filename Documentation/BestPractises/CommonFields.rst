@@ -147,10 +147,11 @@ in the :ref:`columns <columns>` section of the TCA.
 ..  _field-tstamp:
 
 `tstamp`
-    This field is automatically updated to the current timestamp
-    when the record is updated or saved in the DataHandler.
+    This field holds the time of the last change to the record. TYPO3
+    updates it automatically.
 
     It can be configured by setting :ref:`ctrl->tstamp <ctrl-reference-tstamp>`.
+    The description of this property lists the changes that update the field.
 
 ..  _field-crdate:
 
