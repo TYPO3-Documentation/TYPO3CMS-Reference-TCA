@@ -429,6 +429,10 @@ const screenshots = {
     tab: 'Integration',
     element: field('social_links'),
   },
+  CoordinateHotel: {
+    url: editUrl('tx_myextension_hotel', hotel),
+    element: field('position'),
+  },
   CountrySpeaker: {
     url: editUrl('tx_myextension_speaker', speaker),
     element: field('country'),

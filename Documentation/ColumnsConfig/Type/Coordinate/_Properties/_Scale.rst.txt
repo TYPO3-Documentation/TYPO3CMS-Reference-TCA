@@ -1,0 +1,12 @@
+..  confval:: scale
+    :name: coordinate-scale
+    :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['scale']
+    :type: integer
+    :Scope: Display / Proc.
+    :default: 6
+
+    The number of decimal digits of the latitude and the longitude, from `0`
+    to `10`. TYPO3 rounds both values to this number.
+
+    With the default `6`, the position is precise to about 11 centimeters.
+    With `5`, it is precise to about one meter.

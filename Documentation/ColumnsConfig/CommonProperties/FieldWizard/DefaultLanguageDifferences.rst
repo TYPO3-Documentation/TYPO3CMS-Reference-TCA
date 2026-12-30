@@ -12,6 +12,7 @@ defaultLanguageDifferences
     :Scope: Display
     :Types: :ref:`check <columns-check>`,
         :ref:`color <columns-input-rendertype-colorpicker>`,
+        :ref:`coordinate <columns-coordinate>`,
         :ref:`country <columns-country>`,
         :ref:`datetime <columns-input-rendertype-inputdatetime>`,
         :ref:`email <columns-email>`, :ref:`folder <columns-folder>`,

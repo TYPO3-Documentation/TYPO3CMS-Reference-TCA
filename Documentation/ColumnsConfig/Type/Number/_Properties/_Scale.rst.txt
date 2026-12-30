@@ -33,11 +33,13 @@
     PostgreSQL round the stored values when the column is changed. SQLite
     keeps decimal values as strings and does not round them.
 
-..  rubric:: Example: Coordinates with six decimal digits
+    To store a geographic position, use the type
+    `coordinate <https://docs.typo3.org/permalink/t3tca:columns-coordinate>`_.
 
-Six decimal digits put a geographic position on a grid of about ten
-centimetres:
+..  rubric:: Example: An amount of money with two decimal digits
 
-..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/415-tx_myextension_location-coordinates.php
-    :caption: EXT:my_extension/Configuration/TCA/Overrides/415-tx_myextension_location-coordinates.php
-    :emphasize-lines: 12,19
+A sponsor pays a contribution in euros and cents:
+
+..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/720-tx_myextension_sponsor-contribution.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/720-tx_myextension_sponsor-contribution.php
+    :emphasize-lines: 11-13

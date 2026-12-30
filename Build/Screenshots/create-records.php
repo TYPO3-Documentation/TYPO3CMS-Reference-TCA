@@ -206,7 +206,9 @@ $data['tx_myextension_registration'] = [
     'NEWregrobin' => ['pid' => $pid, 'attendee' => 'fe_users_NEWferobin', 'ticket' => 'regular', 'status' => 'waiting'],
 ];
 $data['tx_myextension_hotel'] = [
-    'NEWhotelfair' => ['pid' => $pid, 'name' => 'Hotel at the Fair', 'city' => 'Basel'],
+    'NEWhotelfair' => [
+        'pid' => $pid, 'name' => 'Hotel at the Fair', 'city' => 'Basel', 'position' => '47.56317,7.60083',
+    ],
     'NEWhotelriver' => ['pid' => $pid, 'name' => 'River Hotel', 'city' => 'Basel'],
 ];
 $data['tx_myextension_partnership'] = [
