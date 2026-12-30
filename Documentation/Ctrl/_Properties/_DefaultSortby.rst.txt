@@ -13,6 +13,12 @@
     It is possible to have multiple field names in here, and each can have an ASC or DESC keyword. Note that the value
     *should not* be prefixed with 'ORDER BY' in itself.
 
+    The child records of an `inline` field use this order, too, if the field
+    sets neither
+    `foreign_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-sortby>`_
+    nor
+    `foreign_default_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-default-sortby>`_.
+
     ..  rubric:: Example: Sort speakers by name
 
     ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/tx_myextension_speaker.php

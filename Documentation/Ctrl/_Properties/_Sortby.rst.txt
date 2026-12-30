@@ -16,6 +16,12 @@
     This feature is used by e.g. the "pages" table and "tt\_content" table (Content Elements) in order to output the
     pages or the content elements in the order expected by the editors. Extensions are expected to respect this field.
 
+    The child records of an `inline` field use this order, too, if the field
+    sets neither
+    `foreign_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-sortby>`_
+    nor
+    `foreign_default_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-default-sortby>`_.
+
     Typically the field name :ref:`sorting <field-sorting>` is dedicated to
     this feature.
 
