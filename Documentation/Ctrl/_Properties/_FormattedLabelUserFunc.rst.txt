@@ -12,6 +12,9 @@
     arguments using the :ref:`formattedLabel_userFunc_options
     <ctrl-reference-formattedlabel-userfunc-options>` property.
 
+    The values in `$parameters['row']` are the values that the editing form has
+    processed. For example, the value of a `select` field is an array.
+
     ..  tip::
 
         Read more about :ref:`Inline Relational Record Editing (IRRE)

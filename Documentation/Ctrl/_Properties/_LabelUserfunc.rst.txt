@@ -5,6 +5,7 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['label_userFunc']
     :type: string (user function reference)
     :Scope: Display
+    :changed: 15.0 breaking-110953-1791441212
 
     Function or method reference. This can be used whenever the label or
     :ref:`label_alt <ctrl-reference-label-alt>` options don't offer enough flexibility, e.g. when you want
@@ -19,6 +20,17 @@
 
         $parameters['table'] = $table;
         $parameters['row'] = $row;
+
+    The values in `$parameters['row']` are the values as stored in the
+    database. For example, the value of a `select` field is not an array. If the
+    record has not been saved yet, its `uid` is a string that starts with `NEW`.
+
+    ..  versionchanged:: 15.0
+        :changelog: breaking-110953-1791441212
+
+        In TYPO3 v14, the editing form passes processed values, for example an
+        array for a `select` field. The changelog entry shows how a user
+        function can support both versions.
 
     The resulting title must be written to `$parameters['title']`, which is passed by reference.
 
