@@ -5,8 +5,23 @@
     :TCA path: $GLOBALS['TCA'][$table]['ctrl']['adminOnly']
     :type: boolean
     :Scope: Display / Proc.
+    :changed: 15.0 breaking-111498-1795103999
 
-    Records can be changed  *only* by "admin"-users (having the "admin" flag set).
+    Only administrators can change the records of this table. A backend group
+    cannot grant other users access to the table, neither for reading nor for
+    changing its records.
+
+    An extension can grant other users access with a class that implements
+    :php-short:`\TYPO3\CMS\Core\Security\Authorization\Policy\AdminOnlyTableGrantInterface`.
+    The :php-short:`\TYPO3\CMS\Core\DataHandling\DataHandler` still only writes
+    the records for administrators. If other users have to change the records,
+    do not set this option.
+
+    ..  versionchanged:: 15.0
+        :changelog: breaking-111498-1795103999
+
+        Before, the permission checks of the backend user allowed access to
+        such a table if a backend group granted it.
 
     ..  rubric:: Example: Only admins moderate the comments
 
