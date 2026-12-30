@@ -5,6 +5,21 @@
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['overrideChildTca']
     :type: array
     :Scope: Display
+    :changed: 15.0 breaking-107030-1796747406
 
     Override the TCA of the `sys_file_reference` records representing
     the files attached to this record.
+
+    Do not set
+    `l10n_mode <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_
+    or `allowLanguageSynchronization` for a column in `overrideChildTca`. TYPO3
+    removes both options and logs a deprecation message. The DataHandler does
+    not evaluate `overrideChildTca`, so it cannot synchronize the values of the
+    column. Set the options in the TCA of `sys_file_reference` instead. They
+    then apply to the file references of all fields.
+
+    ..  versionchanged:: 15.0
+        :changelog: breaking-107030-1796747406
+
+        Before, only the backend form evaluated these options. It showed the
+        column as synchronized, but the database could hold a different value.

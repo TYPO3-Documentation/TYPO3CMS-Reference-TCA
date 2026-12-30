@@ -5,9 +5,24 @@
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['overrideChildTca']
     :type: array
     :Scope: Display
+    :changed: 15.0 breaking-107030-1796747406
 
     This property can be used to override certain aspects of the child's TCA if that child record is
     opened inline of the given parent. Display related TCA properties of the child table can be
     overridden in `types` and `columns` section.
+
+    Do not set
+    `l10n_mode <https://docs.typo3.org/permalink/t3tca:confval-columns-l10n-mode>`_
+    or `allowLanguageSynchronization` for a column in `overrideChildTca`. TYPO3
+    removes both options and logs a deprecation message. The DataHandler does
+    not evaluate `overrideChildTca`, so it cannot synchronize the values of the
+    column. Set the options in the TCA of the child table instead. They
+    then apply to all records of the child table.
+
+    ..  versionchanged:: 15.0
+        :changelog: breaking-107030-1796747406
+
+        Before, only the backend form evaluated these options. It showed the
+        column as synchronized, but the database could hold a different value.
 
     See also :ref:`the examples with overrideChildTca <columns-inline-properties-overridechildtca-examples>`.
