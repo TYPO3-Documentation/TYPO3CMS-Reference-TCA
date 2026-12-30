@@ -25,18 +25,34 @@
         fields.
 
     unique
-        Requires the field to be unique for the *whole* table. Evaluated on the server only.
+        Requires the field to be unique for the *whole* table. If another
+        record already has the same value, the DataHandler appends a number to
+        the value when the record is saved.
 
         ..  note::
-            When selecting on unique-fields, make sure to select using `AND pid>=0` since the field *can* contain
-            duplicate values in other versions of records (always having PID = -1). This also means that if you are using
-            versioning on a table where the unique-feature is used you cannot set the field to be truly unique
-            in the database either!
+            A record and its workspace versions can have the same value, so do
+            not define the database column as unique. In your own queries, add
+            the :php-short:`\TYPO3\CMS\Core\Database\Query\Restriction\WorkspaceRestriction`
+            to leave out the versions of other workspaces, see
+            `Restriction classes <https://docs.typo3.org/permalink/t3coreapi:database-restriction-builder-restrictions>`_.
 
     uniqueInPid
-        Requires the field to be unique for the current PID among other records on the same page.
-        Evaluated on the server only.
+        Requires the field to be unique among the records of the table on the
+        same page. The DataHandler appends a number in the same way as for
+        `unique`. It also checks the value when the record is moved to another
+        page.
 
+    When a record is published from a workspace, the DataHandler checks the
+    values of fields with `unique` or `uniqueInPid` again, see
+    `Unique fields <https://docs.typo3.org/permalink/typo3/cms-workspaces:unique-fields>`_
+    in the manual of the workspaces extension.
+
+    ..  versionchanged:: 14.3.15
+        :changelog: important-52070-1796938956
+
+        Before, a changed value of such a field was lost when the record was
+        published. Existing workspace versions can contain a value with an
+        appended number that is not needed. Check them before you publish them.
 
 ..  rubric:: Example: The email address of a speaker is unique in the storage folder
 
