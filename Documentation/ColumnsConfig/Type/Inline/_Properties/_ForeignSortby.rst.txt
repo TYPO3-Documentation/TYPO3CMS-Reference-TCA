@@ -10,6 +10,25 @@
     information. It is possible to have a different sorting, depending from
     which side of the relation we look at parent or child.
 
+    If this property is not set, the child records are sorted by the first of
+    these properties that is set:
+
+    #.  `foreign_default_sortby <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-default-sortby>`_
+        of the inline field
+    #.  `sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-sortby>`_
+        of the child table
+    #.  `default_sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-default-sortby>`_
+        of the child table
+
+    The backend and Extbase use the same order.
+
+    ..  versionchanged:: 14.3.15
+        :changelog: important-111811-1798026998
+
+        Before, Extbase ignored `sortby` and `default_sortby` of the child
+        table. Extbase can therefore return the child records of existing
+        relations in a different order.
+
     ..  attention::
         Do not confuse this property with :ref:`foreign_default_sortby <columns-inline-properties-foreign-default-sortby>`.
         The `foreign_sortby` field contains an integer and is managed by the DataHandler. If by accident a content column
