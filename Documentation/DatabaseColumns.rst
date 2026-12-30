@@ -232,7 +232,11 @@ their default becomes `NULL`, for example
 
 `uuid`
     :sql:`char(36) NOT NULL`, Doctrine type `guid`. A UUID in its usual
-    notation has 36 characters.
+    notation has 36 characters. In PostgreSQL, the column is a :sql:`uuid`.
+
+    With `required <https://docs.typo3.org/permalink/t3tca:confval-uuid-required>`_
+    set to :php:`false`, the column is a
+    :sql:`varchar(36) DEFAULT '' NOT NULL`, Doctrine type `string`.
 
 ..  _database-columns-mm:
 
