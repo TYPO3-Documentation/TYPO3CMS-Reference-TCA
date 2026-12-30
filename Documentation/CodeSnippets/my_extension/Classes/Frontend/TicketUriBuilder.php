@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace MyVendor\MyExtension\Frontend;
 
-use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use TYPO3\CMS\Frontend\Typolink\LinkFactory;
+use Psr\Http\Message\ServerRequestInterface;
+use TYPO3\CMS\Core\LinkHandling\LinkFactoryInterface;
 
 /**
  * Creates the URL of the ticket link of a conference: a page of the site or
@@ -14,16 +14,17 @@ use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 final readonly class TicketUriBuilder
 {
   public function __construct(
-    private LinkFactory $linkFactory,
+    private LinkFactoryInterface $linkFactory,
   ) {}
 
   /**
    * @param array<string, mixed> $conference
    */
-  public function getUri(array $conference, ContentObjectRenderer $contentObjectRenderer): string
+  public function getUri(array $conference, ServerRequestInterface $request): string
   {
-    return $this->linkFactory
-      ->createUri((string)($conference['ticket_link'] ?? ''), $contentObjectRenderer)
-      ->getUrl();
+    return $this->linkFactory->createUrl(
+      ['parameter' => (string)($conference['ticket_link'] ?? '')],
+      $request,
+    );
   }
 }
