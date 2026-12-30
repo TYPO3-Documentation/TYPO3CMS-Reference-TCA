@@ -1,0 +1,40 @@
+..  confval:: appearance
+    :name: group-appearance
+    :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['appearance']
+    :type: array
+    :Scope: Display
+    :added: 15.0 feature-107638-1796744890
+
+    Contains options for the display of the field:
+
+    ..  confval:: elementBrowserType
+        :name: group-appearance-elementBrowserType
+        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['appearance']['elementBrowserType']
+        :type: string (identifier of an element browser)
+        :Scope: Display
+        :added: 15.0 feature-107638-1796744890
+
+        Defines which element browser the button
+        :guilabel:`Browse for records` opens. If this option is not set, TYPO3
+        chooses the element browser:
+
+        *   `file`, the file browser, if `sys_file` is the only
+            `allowed <https://docs.typo3.org/permalink/t3tca:confval-group-allowed>`_
+            table.
+        *   `db`, the database browser, in all other cases.
+
+        To use your own element browser, create a class that implements
+        :php-short:`\TYPO3\CMS\Backend\ElementBrowser\ElementBrowserInterface`.
+        Set the option to the identifier that its method `getIdentifier()`
+        returns:
+
+        ..  code-block:: php
+            :caption: EXT:my_extension/Configuration/TCA/Overrides/tx_myextension_talk.php
+
+            $GLOBALS['TCA']['tx_myextension_talk']['columns']['speaker']['config']
+              ['appearance']['elementBrowserType'] = 'my_speaker_browser';
+
+        An inline field can use the group field as its
+        `foreign_selector <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-selector>`_.
+        The button :guilabel:`Create new relation` of the inline field then
+        opens the same element browser.
