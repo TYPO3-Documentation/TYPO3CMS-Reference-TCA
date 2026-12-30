@@ -360,6 +360,9 @@
       <trans-unit id="location.street" resname="location.street">
         <source>Street</source>
       </trans-unit>
+      <trans-unit id="location.timezone" resname="location.timezone">
+        <source>Time zone</source>
+      </trans-unit>
       <trans-unit id="location.zip" resname="location.zip">
         <source>ZIP code</source>
       </trans-unit>
