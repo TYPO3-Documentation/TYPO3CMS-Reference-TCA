@@ -5,9 +5,12 @@ declare(strict_types=1);
 namespace T3docs\ReferenceTca\Tests\Functional;
 
 use Doctrine\DBAL\Types\IntegerType;
+use Doctrine\DBAL\Types\StringType;
 use MyVendor\MyExtension\Backend\FeedbackCountFormatter;
 use MyVendor\MyExtension\Frontend\TicketUriBuilder;
 use PHPUnit\Framework\Attributes\Test;
+use TYPO3\CMS\Backend\Form\FormDataProvider\TcaSelectTreeItems;
+use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Configuration\Tca\TcaFactory;
 use TYPO3\CMS\Core\Configuration\Tca\TcaMigration;
 use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
@@ -187,6 +190,59 @@ final class MyExtensionTest extends FunctionalTestCase
         unset($cropVariants['desktop']['title'], $cropVariants['tablet']['title']);
         self::assertSame($cropVariants['desktop'], $cropVariants['tablet']);
         self::assertTrue($cropVariants['mobile']['excludeFromSync']);
+    }
+
+    #[Test]
+    public function timezonesAreATreeWithTheRegionsAsTopLevelNodes(): void
+    {
+        $columns = $this->get(ConnectionPool::class)->getConnectionForTable('tx_myextension_location')
+            ->createSchemaManager()->listTableColumns('tx_myextension_location');
+        self::assertInstanceOf(StringType::class, $columns['timezone']->getType());
+        $result = $this->compileTree('tx_myextension_location', 'timezone', 'Europe/Zurich');
+        // The tree provider keeps the stored value
+        self::assertSame(['Europe/Zurich'], $result['databaseRow']['timezone']);
+        $items = array_column($result['processedTca']['columns']['timezone']['config']['items'], null, 'identifier');
+        self::assertSame(0, $items['Europe']['depth']);
+        self::assertFalse($items['Europe']['selectable']);
+        self::assertSame(1, $items['Europe/Zurich']['depth']);
+        self::assertTrue($items['Europe/Zurich']['selectable']);
+        self::assertTrue($items['Europe/Zurich']['checked']);
+    }
+
+    #[Test]
+    public function boothsAreInAHallAndNotInTheWholeVenue(): void
+    {
+        $connection = $this->get(ConnectionPool::class)->getConnectionForTable('tx_myextension_location');
+        $connection->insert('tx_myextension_location', ['uid' => 1, 'pid' => 0, 'name' => 'Venue']);
+        $connection->insert('tx_myextension_location', ['uid' => 2, 'pid' => 0, 'name' => 'Hall', 'parent' => 1]);
+        $result = $this->compileTree('tx_myextension_sponsor', 'booth_hall', '2');
+        $items = array_column($result['processedTca']['columns']['booth_hall']['config']['items'], null, 'identifier');
+        self::assertFalse($items['1']['selectable']);
+        self::assertTrue($items['2']['selectable']);
+        self::assertTrue($items['2']['checked']);
+    }
+
+    private function compileTree(string $table, string $field, string $value): array
+    {
+        $GLOBALS['LANG'] = $this->get(LanguageServiceFactory::class)->create('default');
+        $backendUser = new BackendUserAuthentication();
+        $backendUser->user = ['uid' => 1, 'admin' => 1];
+        $backendUser->workspace = 0;
+        $GLOBALS['BE_USER'] = $backendUser;
+        $column = $GLOBALS['TCA'][$table]['columns'][$field];
+        unset($column['config']['treeConfig']['startingPoints']);
+        return $this->get(TcaSelectTreeItems::class)->addData([
+            'tableName' => $table,
+            'command' => 'edit',
+            'effectivePid' => 0,
+            'databaseRow' => ['uid' => 1, 'pid' => 0, $field => $value],
+            'processedTca' => ['ctrl' => $GLOBALS['TCA'][$table]['ctrl'], 'columns' => [$field => $column]],
+            'tcaSchemata' => $this->get(TcaSchemaFactory::class)->all(),
+            'pageTsConfig' => [],
+            'site' => null,
+            'rootline' => [],
+            'selectTreeCompileItems' => true,
+        ]);
     }
 
     #[Test]

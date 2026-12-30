@@ -13,6 +13,11 @@
         Allows to define a custom data provider class for usecases where special data preparation
         is necessary. By default ``\TYPO3\CMS\Core\Tree\TableConfiguration\DatabaseTreeDataProvider`` is used.
 
+        TYPO3 ignores this option if the field has a
+        :confval:`treeProvider <category-treeProvider>` or
+        :confval:`treeProcessors <category-treeProcessors>`. In new code, use
+        one of these two options.
+
     childrenField (string)
         Field name of the foreign\_table that references the uid of the child records.
 

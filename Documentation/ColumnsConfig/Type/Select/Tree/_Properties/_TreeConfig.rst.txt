@@ -18,6 +18,11 @@
         :php:`\TYPO3\CMS\Core\Tree\TableConfiguration\DatabaseTreeDataProvider`
         is used.
 
+        TYPO3 ignores this option if the field has a
+        :confval:`treeProvider <select-tree-treeProvider>` or
+        :confval:`treeProcessors <select-tree-treeProcessors>`. In new code, use
+        one of these two options.
+
     ..  confval:: childrenField
         :name: select-treeConfig-childrenField
         :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['treeConfig']['childrenField']

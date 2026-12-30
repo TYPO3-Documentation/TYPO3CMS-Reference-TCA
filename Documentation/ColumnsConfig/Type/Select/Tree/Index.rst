@@ -13,14 +13,22 @@ is generated automatically.
 
 A field with the `selectTree` render type allows you to represent data in
 a hierarchical manner, similar to a tree. It is typically used when working
-with database tables that have a hierarchical structure. The properties :ref:`treeConfig
-<columns-select-properties-treeconfig>` and
-:ref:`foreign_table <columns-select-properties-foreign-table>` are mandatory and must be provided to establish the
-connection to the relevant database table. Optionally, you can also use
-:ref:`items <columns-select-properties-items>` or :ref:`itemsProcFunc
-<tca-property-itemsprocfunc>` to pass the values, but these are not
-sufficient on their own. The top-level item in the tree will always represent
-the descriptive name of the table.
+with database tables that have a hierarchical structure.
+
+If the nodes of the tree are records, the properties
+:ref:`treeConfig <columns-select-properties-treeconfig>` and
+:ref:`foreign_table <columns-select-properties-foreign-table>` are mandatory.
+You can also use :ref:`items <columns-select-properties-items>` or
+:ref:`itemsProcFunc <tca-property-itemsprocfunc>` to add values. These
+properties are not sufficient on their own.
+
+If the nodes are not records, use a
+`tree provider <https://docs.typo3.org/permalink/t3tca:tca-property-item-trees-provider>`_.
+It needs neither `treeConfig` nor `foreign_table`.
+
+The title of the table is the top-level node of a tree of records. If you set
+one record in :confval:`startingPoints <select-treeConfig-startingPoints>`, this
+record is the top-level node.
 
 Regarding joining several tables, the `selectTree` render type can handle multiple
 tables through the configuration options.
