@@ -1,0 +1,35 @@
+..  confval:: appearance
+    :name: select-single-appearance
+    :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['appearance']
+    :type: array
+    :Scope: Display
+    :added: 15.0 feature-111144-1792402600
+
+    Contains options for the display of the field:
+
+    ..  confval:: searchable
+        :name: select-single-appearance-searchable
+        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['appearance']['searchable']
+        :type: boolean
+        :Scope: Display
+        :default: true
+        :added: 15.0 feature-111144-1792402600
+
+        Editors can search for entries in the drop-down. The search field is
+        visible if the list has seven or more entries. If the list has fewer
+        entries, the search field appears when the editor starts to type.
+
+        Set this option to :php:`false` to use the browser's native select
+        field, which is not searchable:
+
+        ..  code-block:: php
+            :caption: EXT:my_extension/Configuration/TCA/Overrides/tx_myextension_conference.php
+
+            $GLOBALS['TCA']['tx_myextension_conference']['columns']['timezone']['config']
+              ['appearance']['searchable'] = false;
+
+        The option has no effect if
+        `size <https://docs.typo3.org/permalink/t3tca:confval-select-single-size>`_ is
+        greater than 1, because the field is then displayed as a list box, and
+        only drop-downs have a search. It also has no effect on phones and
+        tablets, where the browser's native select field is always used.
