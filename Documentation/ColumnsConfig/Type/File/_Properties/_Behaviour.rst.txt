@@ -22,7 +22,6 @@
         This property can also be overridden by page TSconfig.
 
     ..  _columns-file-properties-behaviour-disablemovingchildrenwithparent:
-    ..  todo:: Does this make sense? sys_file_references are always stored on the root level...
 
     ..  confval:: disableMovingChildrenWithParent
         :name: file-disableMovingChildrenWithParent
@@ -34,7 +33,10 @@
         relation a parent record is moved to a different page (eg. via cut+paste from clipboard), the children are relocated
         along with the parent. This flag disables the child move.
 
-        This property can also be overridden by page TSconfig.
+        ..  warning::
+            Do not set this option for files. If you set it, the file references
+            stay on the old page. If an editor deletes this page, TYPO3 also
+            deletes the file references. The moved record then loses its files.
 
     ..  _columns-file-properties-behaviour-enablecascadingdelete:
 
