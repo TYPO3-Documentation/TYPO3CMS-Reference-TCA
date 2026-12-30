@@ -14,24 +14,25 @@
     the original record (i.e. the record in any language from which they are a
     translated).
 
-    This property is similar to
-    :ref:`transOrigPointerField <ctrl-reference-transorigpointerfield>`. Both
-    fields only contain valid record uids (and not 0), if the record is a
-    translation (connected mode), and not a copy (free mode). In connected mode,
-    while `transOrigPointerField` always contains the uid of the default
-    language record, this field contains the uid of the record the
-    translation was created from.
+    The field works together with
+    :ref:`transOrigPointerField <ctrl-reference-transorigpointerfield>`:
 
-    For example, if a tt_content record in default language English with uid
-    13 exists, this record is translated to French with uid 17, and the
-    Danish translation is later created based on the French translation, then the
-    Danish translation has uid 13 set as `l10n_parent` and 17 as
-    `l10n_source`.
+    *   In a translation (connected mode), `transOrigPointerField` contains the
+        `uid` of the record in the default language. `translationSource`
+        contains the `uid` of the record that was translated.
+    *   In a copy (free mode), `transOrigPointerField` contains `0`.
+        `translationSource` contains the `uid` of the record that was copied.
 
-    The column in the database is auto created. If you ever override it,
-    it should be at least a large text field (clob/blob). If
-    you do not define the field in the file :file:`ext_tables.sql` it is
-    automatically created with the correct type.
+    For example, an English record has the `uid` 13, and English is the default
+    language. An editor translates the record into French. The French record has
+    the `uid` 17. Then the editor translates the French record into Danish. In
+    the Danish record, `l10n_parent` is 13 and `l10n_source` is 17.
+
+    See also
+    `How l10n_parent and l10n_source work together <https://docs.typo3.org/permalink/t3tca:fields-language-parent-source>`_.
+
+    TYPO3 creates the integer column in the database automatically. Do not
+    define it in the file :file:`ext_tables.sql`.
 
 ..  _ctrl-reference-translationsource-example:
 
