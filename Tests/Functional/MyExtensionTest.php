@@ -17,11 +17,9 @@ use TYPO3\CMS\Core\Core\SystemEnvironmentBuilder;
 use TYPO3\CMS\Core\Database\ConnectionPool;
 use TYPO3\CMS\Core\Domain\Repository\PageRepository;
 use TYPO3\CMS\Core\Http\ServerRequest;
+use TYPO3\CMS\Core\LinkHandling\LinkFactoryInterface;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
-use TYPO3\CMS\Core\Utility\GeneralUtility;
-use TYPO3\CMS\Frontend\ContentObject\ContentObjectRenderer;
-use TYPO3\CMS\Frontend\Typolink\LinkFactory;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -144,11 +142,11 @@ final class MyExtensionTest extends FunctionalTestCase
     {
         $request = (new ServerRequest('https://example.org/'))
             ->withAttribute('applicationType', SystemEnvironmentBuilder::REQUESTTYPE_FE);
-        $contentObjectRenderer = GeneralUtility::makeInstance(ContentObjectRenderer::class);
-        $contentObjectRenderer->setRequest($request);
-        $ticketUriBuilder = new TicketUriBuilder($this->get(LinkFactory::class));
+        $ticketUriBuilder = new TicketUriBuilder($this->get(LinkFactoryInterface::class));
         $conference = ['ticket_link' => 'https://tickets.example.org/developer-days-2027'];
-        self::assertSame('https://tickets.example.org/developer-days-2027', $ticketUriBuilder->getUri($conference, $contentObjectRenderer));
+        self::assertSame('https://tickets.example.org/developer-days-2027', $ticketUriBuilder->getUri($conference, $request));
+        self::assertSame('', $ticketUriBuilder->getUri(['ticket_link' => ''], $request));
+        self::assertSame('', $ticketUriBuilder->getUri(['ticket_link' => 't3://page?uid=4711'], $request));
     }
 
     #[Test]

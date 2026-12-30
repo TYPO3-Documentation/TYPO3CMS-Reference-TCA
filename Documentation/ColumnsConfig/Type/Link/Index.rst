@@ -64,10 +64,19 @@ Create an URL
 To create a URL from such a link field in a Fluid template, use the
 :html:`<f:link.typolink>` or :html:`<f:uri.typolink>` view helper.
 
-In PHP code, inject :php-short:`\TYPO3\CMS\Frontend\Typolink\LinkFactory`
-and call `create()` or `createUri()` on it. Both return a
-:php-short:`\TYPO3\CMS\Frontend\Typolink\LinkResultInterface`. Its method
-`getUrl()` returns the URL:
+In PHP code, inject
+:php-short:`\TYPO3\CMS\Core\LinkHandling\LinkFactoryInterface`. Its method
+`createUrl()` needs the value of the field and the current request. It returns
+the URL, or an empty string if TYPO3 cannot create the link:
 
 ..  literalinclude:: /CodeSnippets/my_extension/Classes/Frontend/TicketUriBuilder.php
     :caption: EXT:my_extension/Classes/Frontend/TicketUriBuilder.php
+
+If you also need other parts of the link, such as the target or the title, call
+`createLink()`. It returns a
+:php-short:`\TYPO3\CMS\Core\LinkHandling\LinkResultInterface`. If TYPO3 cannot
+create the link, it throws an
+:php-short:`\TYPO3\CMS\Core\LinkHandling\Exception\UnableToLinkException`.
+
+..  versionadded:: 15.0
+    :changelog: feature-111928-1797514172
