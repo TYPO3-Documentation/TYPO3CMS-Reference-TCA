@@ -8,9 +8,34 @@
     :changed: 15.0 feature-109494-1744281656
 
 
-    Field name, which is automatically updated to the current timestamp
-    (UNIX-time in seconds) each time
-    the record is updated/saved in the system.
+    Name of the field that holds the time of the last change, as a UNIX
+    timestamp in seconds.
+
+    TYPO3 updates the timestamp in these cases:
+
+    *   A value of the record changes.
+    *   The record is moved to another page or to another position.
+    *   The record is attached to another parent record.
+
+    TYPO3 keeps the timestamp in these cases:
+
+    *   The record is saved, but none of its values change.
+    *   Only the sorting value changes, because another record needs room.
+
+    When a parent record is saved, its file references and its inline children
+    with a
+    `foreign_field <https://docs.typo3.org/permalink/t3tca:confval-inline-foreign-field>`_
+    follow the same rules.
+
+    To find records with a changed sorting value, compare the field set in
+    `sortby <https://docs.typo3.org/permalink/t3tca:confval-ctrl-sortby>`_.
+    Do not rely on the timestamp.
+
+    ..  versionchanged:: 14.3.15
+        :changelog: important-91980-1794558542
+
+        Before, saving a parent record updated the timestamp of all these
+        children, even if none of their values changed.
 
     By convention the name :ref:`tstamp <field-tstamp>` is used for that field.
 
