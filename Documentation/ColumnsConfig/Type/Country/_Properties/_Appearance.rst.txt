@@ -15,12 +15,12 @@
         :default: true
         :added: 15.0 feature-111144-1792402600
 
-        Editors can search the countries of the drop-down. The search field is
-        visible if the list has seven or more options. In a shorter list, it
-        appears when the editor starts to type.
+        Editors can search for countries in the drop-down. The search field is
+        visible if the list has seven or more entries. If the list has fewer
+        entries, the search field appears when the editor starts to type.
 
-        Set this option to :php:`false` to display the select field of the
-        browser, without a search:
+        Set this option to :php:`false` to use the browser's native select
+        field, which is not searchable:
 
         ..  code-block:: php
             :caption: EXT:my_extension/Configuration/TCA/Overrides/tx_myextension_speaker.php
@@ -30,5 +30,6 @@
 
         The option has no effect if
         `size <https://docs.typo3.org/permalink/t3tca:confval-country-size>`_ is
-        greater than 1. Such a select box has no search. On phones and tablets,
-        the browser always displays its own select field.
+        greater than 1, because the field is then displayed as a list box, and
+        only drop-downs can be searchable. It also has no effect on phones and
+        tablets, which always use the browser's native select field.
