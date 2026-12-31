@@ -49,17 +49,19 @@
         header of each record.
 
     headerThumbnail (array)
-        Defines whether a thumbnail should be rendered in the inline element's
-        header. This is used by the file abstraction layer to render a preview
-        of the related image. Can contain image processing instructions
-        like `width` and `height`.
+        Defines the size of the thumbnail in the header of each file
+        reference. TYPO3 shows a thumbnail for images and for media files,
+        such as videos.
 
-        field (required)
-            The table column name, which contains the uid of the image reference. Usually this is `uid_local`.
+        A thumbnail is at most 60 pixels wide and 45 pixels high. The
+        following options can only make it smaller:
+
         width
-            The width of the thumbnail.
+            The width of the thumbnail in pixels.
         height
-            The height of the thumbnail.
+            The height of the thumbnail in pixels. The default is `45m`. With
+            the suffix `m`, the value is a maximum and the image keeps its
+            proportions.
 
     fileUploadAllowed (boolean)
         Defines whether the button "Select & upload file" should be rendered. This can be used for file fields to directly
