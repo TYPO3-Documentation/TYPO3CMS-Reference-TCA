@@ -10,6 +10,7 @@ use MyVendor\MyExtension\Backend\FeedbackCountFormatter;
 use MyVendor\MyExtension\Frontend\TicketUriBuilder;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaSelectTreeItems;
+use TYPO3\CMS\Backend\Form\NodeFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Configuration\Tca\TcaFactory;
 use TYPO3\CMS\Core\Configuration\Tca\TcaMigration;
@@ -241,6 +242,30 @@ final class MyExtensionTest extends FunctionalTestCase
             'rootline' => [],
             'selectTreeCompileItems' => true,
         ]);
+    }
+
+    #[Test]
+    public function equipmentCanBeFilteredByPredefinedKeywords(): void
+    {
+        $GLOBALS['LANG'] = $this->get(LanguageServiceFactory::class)->create('default');
+        $GLOBALS['BE_USER'] = new BackendUserAuthentication();
+        $GLOBALS['BE_USER']->user = ['uid' => 1, 'admin' => 1];
+        $config = $GLOBALS['TCA']['tx_myextension_talk']['columns']['equipment']['config'];
+        $html = $this->get(NodeFactory::class)->create([
+            'renderType' => 'selectMultipleSideBySide',
+            'tableName' => 'tx_myextension_talk',
+            'fieldName' => 'equipment',
+            'databaseRow' => ['uid' => 1],
+            'processedTca' => $GLOBALS['TCA']['tx_myextension_talk'],
+            'parameterArray' => [
+                'itemFormElName' => 'data[tx_myextension_talk][1][equipment]',
+                'itemFormElValue' => [],
+                'fieldConf' => ['label' => 'Equipment', 'config' => ['maxitems' => 99] + $config],
+            ],
+        ])->render()['html'];
+        self::assertStringContainsString('<option value="">All equipment</option>', $html);
+        self::assertStringContainsString('<option value="Microphone">Microphone</option>', $html);
+        self::assertStringContainsString('<option value="Video">Video</option>', $html);
     }
 
     #[Test]
