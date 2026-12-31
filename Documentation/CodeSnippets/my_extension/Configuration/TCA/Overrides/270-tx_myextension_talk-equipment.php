@@ -22,9 +22,9 @@ ExtensionManagementUtility::addTCAcolumns('tx_myextension_talk', [
       'autoSizeMax' => 10,
       'multiple' => true,
       'multiSelectFilterItems' => [
-        ['label' => '', 'value' => ''],
-        ['label' => 'my_extension.db:talk.equipment.microphone', 'value' => 'microphone'],
-        ['label' => 'my_extension.db:talk.equipment.video', 'value' => 'video'],
+        ['', 'my_extension.db:talk.equipment.all'],
+        ['my_extension.db:talk.equipment.microphone'],
+        ['my_extension.db:talk.equipment.video'],
       ],
       'behaviour' => [
         'allowLanguageSynchronization' => true,

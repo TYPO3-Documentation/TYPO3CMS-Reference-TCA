@@ -6,13 +6,21 @@
     :type: array
     :Scope: Display
 
-    Contains predefined elements for the filter field. On selecting
-    an item, the list of available items gets automatically filtered.
+    Shows a dropdown with predefined filters next to the filter field. If an
+    editor selects a filter, the list of available items only shows the items
+    whose label contains the filter text.
 
-    Each element in this array is in itself an array where:
+    The dropdown is only shown if the array has at least two entries. Each
+    entry is an array without string keys:
 
-    *   First value is the  **filter value of the item** .
-    *   Second value is the  **item label** (plain text label or `label reference <https://docs.typo3.org/permalink/t3coreapi:label-reference>`_)
+    *   The first value is the **filter text**. An empty string shows all items.
+    *   The second value is the **label** of the filter in the dropdown. It is
+        optional. Without it, the dropdown shows the filter text.
+
+    Both values can be plain text or a
+    `label reference <https://docs.typo3.org/permalink/t3coreapi:label-reference>`_.
+    Use a label reference for the filter text if the labels of the items are
+    translated. The filter then also works in other backend languages.
 
 ..  rubric:: Example: Select by predefined keywords
 

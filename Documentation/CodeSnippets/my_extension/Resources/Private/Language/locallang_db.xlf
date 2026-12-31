@@ -675,6 +675,9 @@
       <trans-unit id="talk.equipment" resname="talk.equipment">
         <source>Equipment</source>
       </trans-unit>
+      <trans-unit id="talk.equipment.all" resname="talk.equipment.all">
+        <source>All equipment</source>
+      </trans-unit>
       <trans-unit id="talk.equipment.audio" resname="talk.equipment.audio">
         <source>Audio</source>
       </trans-unit>
