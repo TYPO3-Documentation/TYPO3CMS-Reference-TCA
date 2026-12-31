@@ -16,18 +16,6 @@
     Use :ref:`property MM <columns-select-tree-properties-mm>` to store the values in an
     intermediate MM table instead.
 
-..  rubric:: Example: Select single field with enabled selectIcons
-
-..  figure:: /Images/Conference/CtrlSeliconField.png
-    :alt: The location of a conference, with the images of the locations
-    :class: with-shadow
-
-    The location of a conference, with the images of the locations
-
-..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/110-tx_myextension_conference-location.php
-    :caption: EXT:my_extension/Configuration/TCA/Overrides/110-tx_myextension_conference-location.php
-    :emphasize-lines: 13
-
 ..  rubric:: Example: Select field with foreign table via MM table
 
 ..  figure:: /Images/Conference/SelectMultipleSideBySideFieldControl.png
