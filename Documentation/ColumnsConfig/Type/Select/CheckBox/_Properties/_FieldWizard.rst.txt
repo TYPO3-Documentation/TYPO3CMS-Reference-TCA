@@ -21,11 +21,3 @@
         :type: array
 
         For details see :confval:`fieldWizard-otherLanguageContent`.
-
-    ..  confval:: selectIcons
-        :name: select-checkbox-fieldWizard-selectIcons
-        :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['fieldWizard']['selectIcons']
-        :type: array
-        :Scope: Display
-
-        Render thumbnails of icons below the select drop-down. Disabled by default.

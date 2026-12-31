@@ -23,6 +23,8 @@
         For details see :confval:`fieldWizard-otherLanguageContent`.
 
     ..  _tca-property-fieldwizard-selecticons:
+    ..  _confval-select-checkbox-fieldwizard-selecticons:
+    ..  _confval-select-byside-fieldwizard-selecticons:
 
     ..  confval:: selectIcons
         :name: fieldWizard-selectIcons
