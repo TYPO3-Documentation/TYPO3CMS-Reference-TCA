@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace MyVendor\MyExtension\Form\Element;
 
 use TYPO3\CMS\Backend\Form\Element\AbstractFormElement;
+use TYPO3\CMS\Core\Page\JavaScriptModuleInstruction;
 use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\CMS\Core\Utility\StringUtility;
 
@@ -19,7 +20,8 @@ final class BadgeNameElement extends AbstractFormElement
     $color = (string)($parameterArray['fieldConf']['config']['parameters']['color'] ?? '#ff8700');
     $value = (string)$parameterArray['itemFormElValue'];
     // Without a badge name, the badge shows the name of the frontend user
-    $preview = $value !== '' ? $value : (string)($this->data['databaseRow']['name'] ?? '');
+    $userName = (string)($this->data['databaseRow']['name'] ?? '');
+    $preview = $value !== '' ? $value : $userName;
 
     $fieldInformationResult = $this->renderFieldInformation();
     $resultArray = $this->mergeChildReturnIntoExistingResult(
@@ -35,7 +37,7 @@ final class BadgeNameElement extends AbstractFormElement
       'value' => $value,
       'name' => $parameterArray['itemFormElName'],
       'data-formengine-input-name' => $parameterArray['itemFormElName'],
-      'placeholder' => $preview,
+      'placeholder' => $userName,
       'class' => 'form-control',
     ];
 
@@ -46,11 +48,15 @@ final class BadgeNameElement extends AbstractFormElement
     $html[] = '<div class="form-control-wrap">';
     $html[] = '<input ' . GeneralUtility::implodeAttributes($attributes, true) . ' />';
     $html[] = '</div>';
-    $html[] = '<p class="mt-2"><span class="badge" style="background-color: ' . htmlspecialchars($color) . '">';
+    $html[] = '<p class="mt-2"><output for="' . $fieldId . '" class="badge" style="background-color: ' . htmlspecialchars($color) . '">';
     $html[] = htmlspecialchars($preview);
-    $html[] = '</span></p>';
+    $html[] = '</output></p>';
     $html[] = '</div>';
     $resultArray['html'] = implode(LF, $html);
+    $resultArray['javaScriptModules'][] = JavaScriptModuleInstruction::create(
+      '@myvendor/my-extension/badge-name-element.js',
+      'BadgeNameElement',
+    )->invoke('initialize', $fieldId);
     return $resultArray;
   }
 }

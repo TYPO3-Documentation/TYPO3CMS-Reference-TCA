@@ -10,6 +10,7 @@ use MyVendor\MyExtension\Backend\FeedbackCountFormatter;
 use MyVendor\MyExtension\Frontend\TicketUriBuilder;
 use PHPUnit\Framework\Attributes\Test;
 use TYPO3\CMS\Backend\Form\FormDataProvider\TcaSelectTreeItems;
+use TYPO3\CMS\Backend\Form\NodeFactory;
 use TYPO3\CMS\Core\Authentication\BackendUserAuthentication;
 use TYPO3\CMS\Core\Configuration\Tca\TcaFactory;
 use TYPO3\CMS\Core\Configuration\Tca\TcaMigration;
@@ -20,6 +21,7 @@ use TYPO3\CMS\Core\Http\ServerRequest;
 use TYPO3\CMS\Core\LinkHandling\LinkFactoryInterface;
 use TYPO3\CMS\Core\Localization\LanguageServiceFactory;
 use TYPO3\CMS\Core\Schema\TcaSchemaFactory;
+use TYPO3\CMS\Core\Utility\GeneralUtility;
 use TYPO3\TestingFramework\Core\Functional\FunctionalTestCase;
 
 /**
@@ -147,6 +149,30 @@ final class MyExtensionTest extends FunctionalTestCase
         self::assertSame('https://tickets.example.org/developer-days-2027', $ticketUriBuilder->getUri($conference, $request));
         self::assertSame('', $ticketUriBuilder->getUri(['ticket_link' => ''], $request));
         self::assertSame('', $ticketUriBuilder->getUri(['ticket_link' => 't3://page?uid=4711'], $request));
+    }
+
+    #[Test]
+    public function badgeNameLoadsItsJavaScriptModule(): void
+    {
+        $GLOBALS['LANG'] = $this->get(LanguageServiceFactory::class)->create('default');
+        $GLOBALS['BE_USER'] = new BackendUserAuthentication();
+        $GLOBALS['BE_USER']->user = ['uid' => 1, 'admin' => 1];
+        $result = $this->get(NodeFactory::class)->create([
+            'renderType' => 'badgeName',
+            'tableName' => 'fe_users',
+            'fieldName' => 'tx_myextension_badge_name',
+            'databaseRow' => ['uid' => 1, 'name' => 'Chris Miller'],
+            'parameterArray' => [
+                'itemFormElName' => 'data[fe_users][1][tx_myextension_badge_name]',
+                'itemFormElValue' => '',
+                'fieldConf' => $GLOBALS['TCA']['fe_users']['columns']['tx_myextension_badge_name'],
+            ],
+        ])->render();
+        self::assertStringContainsString('placeholder="Chris Miller"', $result['html']);
+        self::assertCount(1, $result['javaScriptModules']);
+        $module = $result['javaScriptModules'][0]->getName();
+        $imports = (require GeneralUtility::getFileAbsFileName('EXT:my_extension/Configuration/JavaScriptModules.php'))['imports'];
+        self::assertFileExists(GeneralUtility::getFileAbsFileName(strtr($module, $imports)));
     }
 
     #[Test]
