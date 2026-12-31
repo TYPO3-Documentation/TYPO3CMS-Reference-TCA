@@ -136,6 +136,27 @@ implementing a rendering. See :ref:`FormEngine docs
         Invalid HTML (e.g. not closed elements) may result in unexpected
         behaviour in TYPO3 (e.g. new inline elements not saved).
 
+6.  Add JavaScript to the field
+
+    The preview of the badge changes while the editor types. For this, the
+    :php:`render()` method above adds a JavaScript module to
+    :php:`$resultArray['javaScriptModules']`. TYPO3 loads the module together
+    with the field and calls its `initialize()` method:
+
+    ..  literalinclude:: /CodeSnippets/my_extension/Resources/Public/JavaScript/badge-name-element.js
+        :caption: EXT:my_extension/Resources/Public/JavaScript/badge-name-element.js
+
+    Make the module available in :file:`Configuration/JavaScriptModules.php`:
+
+    ..  literalinclude:: /CodeSnippets/my_extension/Configuration/JavaScriptModules.php
+        :caption: EXT:my_extension/Configuration/JavaScriptModules.php
+
+    ..  versionchanged:: 14.0
+        Backend forms load the import maps of all extensions. If your extension
+        also supports TYPO3 v13, add the tag `backend.form` to
+        :file:`Configuration/JavaScriptModules.php`. See
+        `Add JavaScript modules to import map in backend form <https://docs.typo3.org/permalink/t3coreapi:backend-javascript-es6-add-javascript-modules@13.4>`_.
+
 The field would then look like this in the backend:
 
 ..  figure:: /Images/Conference/UserBadgeName.png
