@@ -121,13 +121,33 @@ saving the record.
     working example. For more information about adding JavaScript modules
     see :ref:`ES6 in the TYPO3 Backend <t3coreapi:backend-javascript-es6>`.
 
-:file:`EXT:my_extension/Classes/Evaluation/ExampleEvaluation.php`
+The following class removes a leading `#` that editors often type in front of
+a hashtag:
 
-..  literalinclude:: _Snippets/_ExampleEvaluation.php
-    :caption: EXT:my_extension/Classes/Evaluation/ExampleEvaluation.php
+..  literalinclude:: _Snippets/_HashtagEvaluation.php
+    :caption: EXT:my_extension/Classes/Evaluation/HashtagEvaluation.php
+
+Register the class in :file:`ext_localconf.php`:
 
 ..  literalinclude:: _Snippets/_ext_localconf.php
     :caption: EXT:my_extension/ext_localconf.php
+
+`returnFieldJS()` must return a
+:php-short:`\TYPO3\CMS\Core\Page\JavaScriptModuleInstruction`. TYPO3 ignores
+a string with JavaScript code. The JavaScript module removes the `#` as soon
+as the editor leaves the field:
+
+..  literalinclude:: _Snippets/_hashtag-evaluation.js
+    :caption: EXT:my_extension/Resources/Public/JavaScript/hashtag-evaluation.js
+
+Make the module available in :file:`Configuration/JavaScriptModules.php`. With
+the tag `backend.form`, the module also works in inline records that TYPO3
+loads later:
+
+..  literalinclude:: _Snippets/_JavaScriptModules.php
+    :caption: EXT:my_extension/Configuration/JavaScriptModules.php
+
+The field names the class in `eval`:
 
 ..  literalinclude:: /ColumnsConfig/Type/Input/_Snippets/_Input.php
     :caption: EXT:my_extension/Configuration/TCA/tx_myextension_mytable.php
