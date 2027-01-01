@@ -155,10 +155,10 @@ Register the class in :file:`ext_localconf.php`:
 
 ..  literalinclude:: /CodeSnippets/my_extension/ext_localconf.php
     :caption: EXT:my_extension/ext_localconf.php
-    :emphasize-lines: 21
+    :emphasize-lines: 22
 
-`returnFieldJS()` names a JavaScript module, which removes the `#` already
-while the editor types:
+`returnFieldJS()` names a JavaScript module, which removes the `#` as soon as
+the editor leaves the field:
 
 ..  literalinclude:: /CodeSnippets/my_extension/Resources/Public/JavaScript/hashtag-evaluation.js
     :caption: EXT:my_extension/Resources/Public/JavaScript/hashtag-evaluation.js
