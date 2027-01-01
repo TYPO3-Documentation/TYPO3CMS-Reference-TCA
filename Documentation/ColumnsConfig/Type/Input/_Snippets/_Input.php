@@ -1,6 +1,6 @@
 <?php
 
-use MyVendor\MyExtension\Evaluation\ExampleEvaluation;
+use MyVendor\MyExtension\Evaluation\HashtagEvaluation;
 
 return [
   'ctrl' => [
@@ -25,12 +25,12 @@ return [
       ],
     ],
 
-    'custom_eval' => [
-      'label' => 'Custom evaluation',
+    'hashtag' => [
+      'label' => 'Hashtag',
       'config' => [
         'type' => 'input',
         'required' => true,
-        'eval' => 'trim,' . ExampleEvaluation::class,
+        'eval' => 'trim,' . HashtagEvaluation::class,
       ],
     ],
 
