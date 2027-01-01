@@ -1,7 +1,7 @@
 import FormEngineValidation from '@typo3/backend/form-engine-validation.js';
 
 /**
- * Removes the leading "#" of a hashtag while the editor types,
+ * Removes the leading "#" of a hashtag when the editor leaves the field,
  * like HashtagEvaluation::evaluateFieldValue() does on saving
  */
 export class FormEngineEvaluation {
