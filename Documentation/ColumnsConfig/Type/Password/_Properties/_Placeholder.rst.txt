@@ -1,10 +1,14 @@
 ..  confval:: placeholder
     :name: password-placeholder
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['placeholder']
-    :type: string, hexadecimal password representation
+    :type: string
     :Scope: Display
 
-    Placeholder, containing a hexadecimal password representation.
+    The text that the field shows while it has no value, for example a short
+    instruction. TYPO3 does not store this text.
+
+    The placeholder is readable in the form. Never use a real password as
+    placeholder.
 
     ..  code-block:: php
 
