@@ -6,7 +6,14 @@
     :type: string
     :Scope: Display
 
-    Placeholder, containing a default value.
+    The text that the field shows while it has no value. TYPO3 does not store
+    this text.
+
+    The placeholder can be a fixed text, a language label, or the value of
+    another field. For the value of another field, write `__row|` and the name
+    of the field. The field can also be in a related record, see
+    `Placeholder from a related record
+    <https://docs.typo3.org/permalink/t3tca:columns-input-examples-placeholder-related-record>`_.
 
     ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/106-tx_myextension_conference-short_title.php
         :caption: EXT:my_extension/Configuration/TCA/Overrides/106-tx_myextension_conference-short_title.php

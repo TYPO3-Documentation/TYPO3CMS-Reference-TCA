@@ -786,6 +786,9 @@
       <trans-unit id="talk.speaker" resname="talk.speaker">
         <source>Speaker</source>
       </trans-unit>
+      <trans-unit id="talk.speaker_name" resname="talk.speaker_name">
+        <source>Speaker name in the program</source>
+      </trans-unit>
       <trans-unit id="talk.spoken_language" resname="talk.spoken_language">
         <source>Spoken language</source>
       </trans-unit>

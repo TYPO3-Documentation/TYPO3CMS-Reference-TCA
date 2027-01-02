@@ -67,6 +67,42 @@ sets no short title, the field stays :sql:`NULL`:
     :caption: EXT:my_extension/Configuration/TCA/Overrides/106-tx_myextension_conference-short_title.php
     :emphasize-lines: 13-16
 
+..  _columns-input-examples-placeholder-related-record:
+
+Placeholder from a related record
+---------------------------------
+
+A talk shows the name of its speaker as placeholder. The editor can set a
+different name for the program:
+
+..  figure:: /Images/Conference/InputPlaceholderRelatedRecord.png
+    :alt: The speaker of a talk, and the speaker name with a placeholder
+    :class: with-shadow
+
+    The speaker name shows the name of the selected speaker as placeholder
+
+..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/299-tx_myextension_talk-speaker_name.php
+    :caption: EXT:my_extension/Configuration/TCA/Overrides/299-tx_myextension_talk-speaker_name.php
+    :emphasize-lines: 13-16
+
+After `__row`, the placeholder lists field names, separated by `|`:
+
+#.  `speaker` is a field of the talk. It is a relation to the table
+    `tx_myextension_speaker`.
+#.  `name` is a field of the selected speaker.
+
+A placeholder can follow more than one relation. For example, the description
+of a file reference uses `__row|uid_local|metadata|description`:
+
+#.  `uid_local` is a field of `sys_file_reference`. It is a relation to the
+    table `sys_file`.
+#.  `metadata` is a field of `sys_file`. It is a relation to the table
+    `sys_file_metadata`.
+#.  `description` is a field of `sys_file_metadata`.
+
+If a relation contains several records, TYPO3 uses only one of them. A
+`group` field works only if `allowed` names exactly one table.
+
 ..  _tca-example-input-33:
 
 Value picker
