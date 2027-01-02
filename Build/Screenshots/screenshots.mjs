@@ -126,6 +126,11 @@ const screenshots = {
     url: editUrl('tx_myextension_conference', conference),
     element: field('short_title'),
   },
+  InputPlaceholderRelatedRecord: {
+    url: editUrl('tx_myextension_talk', talk),
+    from: field('speaker'),
+    to: field('speaker_name'),
+  },
   InputValuePicker: {
     url: editUrl('tx_myextension_talk', talk),
     prepare: (frame) => openValuePicker(frame, 'room'),
