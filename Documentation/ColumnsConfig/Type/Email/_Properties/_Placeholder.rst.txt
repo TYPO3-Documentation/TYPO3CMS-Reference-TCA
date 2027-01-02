@@ -1,10 +1,11 @@
 ..  confval:: placeholder
     :name: email-placeholder
     :TCA path: $GLOBALS['TCA'][$table]['columns'][$field]['config']['placeholder']
-    :type: integer Unix timestamp
+    :type: string
     :Scope: Display
 
-    Placeholder, containing a default date.
+    The text that the field shows while it has no value, for example a sample
+    email address. TYPO3 does not store this text.
 
     ..  literalinclude:: /CodeSnippets/my_extension/Configuration/TCA/Overrides/140-tx_myextension_conference-contact_email.php
         :caption: EXT:my_extension/Configuration/TCA/Overrides/140-tx_myextension_conference-contact_email.php
